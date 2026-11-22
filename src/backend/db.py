@@ -9,7 +9,7 @@ def get_db_connection():
             user=os.getenv("DB_USER", "root"),
             password=os.getenv("DB_PASSWORD", ""),
             database=os.getenv("DB_NAME", "cafeteria_db"),
-            port=int(os.getenv("DB_PORT", 3306)),
+            port=int(os.getenv("DB_PORT", 3307)),
         )
     except Exception as error:
         print(f"Error al conectar con la base de datos: {error}")

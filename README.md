@@ -26,7 +26,6 @@ cafeteria-IA/
 ## Características principales
 
 - Registro e inicio de sesión (cliente y administrador).
-- Menú con filtros por categoría.
 - Carrito de compras y confirmación sencilla de pedido.
 - Seguimiento de órdenes activas e historial por fecha.
 - Panel administrativo (CRUD de menú con subida de imágenes y gestión de órdenes).
