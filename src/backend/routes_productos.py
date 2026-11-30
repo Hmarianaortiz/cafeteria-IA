@@ -127,12 +127,25 @@ def actualizar_producto(id):
             return jsonify({"error": "Error de conexión con la base de datos"}), 500
 
         cursor = conn.cursor(dictionary=True)
+        cursor.execute("SELECT imagen_url FROM productos WHERE id = %s", (id,))
+        fila = cursor.fetchone()
+        imagen_anterior = fila['imagen_url'] if fila else None
+
         cursor.execute(
             "UPDATE productos SET nombre = %s, descripcion = %s, precio = %s, "
             "categoria = %s, imagen_url = %s, disponible = %s WHERE id = %s",
             (nombre, descripcion, precio, categoria, imagen_url, disponible, id),
         )
         conn.commit()
+
+        if imagen_anterior and "/assets/img/" in imagen_anterior and (imagen_anterior != imagen_url or not disponible):
+            nombre_anterior = os.path.basename(imagen_anterior)
+            ruta_anterior = os.path.join(IMAGENES_DIR, nombre_anterior)
+            if os.path.isfile(ruta_anterior):
+                try:
+                    os.remove(ruta_anterior)
+                except OSError:
+                    pass
 
         return jsonify({"mensaje": "Producto actualizado"}), 200
     except Exception as error:

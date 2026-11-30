@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCafeteria | Cafetería BUAP</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="mobile-topbar">
+        <button type="button" id="btn-menu-movil" aria-label="Abrir menú">☰</button>
+        <span class="mobile-brand">Cafetería BUAP</span>
+        <span id="mobile-usuario-titulo"></span>
+    </div>
+
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <header class="sidebar">
+        <h1>Cafetería BUAP</h1>
+        <nav>
+            <button type="button" id="btn-nav-menu">Menú</button>
+            <button type="button" id="btn-nav-ordenes">Mis Órdenes</button>
+            <button type="button" id="btn-nav-historial">Historial</button>
+            <button type="button" id="btn-nav-admin" class="hidden">Agregar Producto</button>
+            <button type="button" id="btn-carrito">Carrito (<span id="carrito-count">0</span>)</button>
+        </nav>
+        <div class="cuenta">
+            <span id="usuario-info"></span>
+            <button type="button" id="btn-abrir-auth">Iniciar Sesión</button>
+            <button type="button" id="btn-logout" class="hidden">Salir</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="vista-menu">
+            <div class="filtros">
+                <button type="button" class="filtro-btn activo" data-categoria="">Todas</button>
+                <button type="button" class="filtro-btn" data-categoria="Bebidas">Bebidas</button>
+                <button type="button" class="filtro-btn" data-categoria="Snacks">Snacks</button>
+                <button type="button" class="filtro-btn" data-categoria="Comida">Comida</button>
+            </div>
+            <div id="grid-productos" class="grid-productos"></div>
+        </section>
+
+        <section id="vista-ordenes" class="hidden">
+            <h2>Mis Órdenes</h2>
+            <select id="selector-estado">
+                <option value="">Todas las activas</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="En Preparación">En Preparación</option>
+            </select>
+            <div id="lista-ordenes"></div>
+        </section>
+
+        <section id="vista-historial" class="hidden">
+            <h2>Historial de Órdenes</h2>
+            <select id="selector-periodo">
+                <option value="hoy">Hoy</option>
+                <option value="ayer">Ayer</option>
+                <option value="semana">Esta semana</option>
+                <option value="todos">Todos</option>
+            </select>
+            <div id="lista-historial"></div>
+        </section>
+
+        <section id="vista-admin" class="hidden">
+            <h2>Agregar Producto</h2>
+            <div class="admin-layout">
+                <form id="form-producto" novalidate>
+                    <label for="producto-nombre">Nombre</label>
+                    <input type="text" id="producto-nombre" name="nombre" required>
+
+                    <label for="producto-descripcion">Descripción</label>
+                    <input type="text" id="producto-descripcion" name="descripcion">
+
+                    <label for="producto-precio">Precio</label>
+                    <input type="number" id="producto-precio" name="precio" step="0.01" required>
+
+                    <label for="producto-categoria">Categoría</label>
+                    <select id="producto-categoria" name="categoria">
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Snacks">Snacks</option>
+                        <option value="Comida">Comida</option>
+                    </select>
+
+                    <label for="producto-imagen-file">Imagen</label>
+                    <input type="file" id="producto-imagen-file" accept="image/png,image/jpeg,image/webp">
+                    <input type="hidden" id="producto-imagen-url" name="imagen_url">
+
+                    <button type="submit" id="btn-submit-producto">Agregar Producto</button>
+                    <button type="button" id="btn-cancelar-edicion" class="hidden">Cancelar edición</button>
+                </form>
+
+                <div class="admin-preview">
+                    <h3>Vista previa</h3>
+                    <article class="producto-card" id="preview-card">
+                        <img id="preview-imagen" src="" alt="Vista previa del producto">
+                        <h4 id="preview-nombre">Nombre del producto</h4>
+                        <p id="preview-descripcion">Descripción del producto</p>
+                        <span id="preview-categoria" class="badge">Categoría</span>
+                        <span id="preview-precio" class="producto-precio">$0.00</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-carrito" class="modal hidden">
+        <div class="modal-contenido">
+            <button type="button" id="btn-cerrar-carrito" class="btn-cerrar">✕</button>
+            <h2>Carrito</h2>
+            <div id="carrito-items"></div>
+            <p id="carrito-total">Total: $0.00</p>
+            <button type="button" id="btn-confirmar-orden">Confirmar Pedido</button>
+        </div>
+    </div>
+
+    <div id="modal-auth" class="modal hidden">
+        <div class="modal-contenido">
+            <button type="button" id="btn-cerrar-auth" class="btn-cerrar">✕</button>
+            <h2>Acceso</h2>
+            <form id="form-login" novalidate>
+                <label for="login-email">Correo</label>
+                <input type="email" id="login-email" required>
+
+                <label for="login-password">Contraseña</label>
+                <input type="password" id="login-password" required>
+
+                <button type="submit">Iniciar Sesión</button>
+                <button type="button" id="btn-mostrar-register">¿No tienes cuenta? Regístrate</button>
+            </form>
+            <form id="form-register" class="hidden" novalidate>
+                <label for="register-nombre">Nombre</label>
+                <input type="text" id="register-nombre" required>
+
+                <label for="register-email">Correo</label>
+                <input type="email" id="register-email" required>
+
+                <label for="register-password">Contraseña</label>
+                <input type="password" id="register-password" required>
+
+                <button type="submit">Registrarse</button>
+                <button type="button" id="btn-mostrar-login">¿Ya tienes cuenta? Inicia sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-confirmacion-carrito" class="modal hidden">
+        <div class="modal-contenido modal-pequeno">
+            <p id="confirmacion-carrito-texto">¿Deseas continuar comprando o ir al carrito?</p>
+            <button type="button" id="btn-seguir-comprando">Seguir comprando</button>
+            <button type="button" id="btn-ir-carrito">Ir al carrito</button>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
